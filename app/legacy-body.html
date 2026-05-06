@@ -1,0 +1,191 @@
+<!-- Background Title -->
+<h1 class="bg-title">SNOOT</h1>
+
+<!-- Floating Top Pill -->
+<div class="clay-top-pill">
+    <img src="assets/favico/favicon-32x32.png" alt="logo" class="clay-avatar">
+    <span class="clay-name">SNOOT</span>
+    <div class="clay-divider"></div>
+    <span class="clay-clock" id="taskbar-clock">12:00 PM</span>
+</div>
+
+<!-- Floating Clay Card - Left -->
+<div id="size-info-window" class="clay-card clay-card-left">
+    <div class="clay-card-title">
+        <i class="fas fa-ruler-vertical"></i> Size
+    </div>
+    <div class="clay-stat" id="size-info">
+        <div class="clay-stat-big" id="penis-size">-- cm</div>
+        <div class="clay-stat-sub">MC: <span id="penis-mc">--</span></div>
+        <div class="clay-stat-sub">Chg: <span id="penis-change" class="clay-green">--%</span></div>
+        <div style="display:none;" id="size-only-value"></div>
+    </div>
+    <button id="rotation-toggle" class="clay-btn">
+        <i class="fas fa-sync-alt"></i> Rotation
+    </button>
+</div>
+
+<!-- Floating Clay Card - Right -->
+<div id="token-info-window" class="clay-card clay-card-right">
+    <div class="clay-card-title">
+        <i class="fas fa-coins"></i> Token
+    </div>
+    <div class="clay-stat">
+        <div id="market-cap-display">
+            <div class="clay-row"><span class="clay-lbl">Token</span><span class="clay-val" id="token-name">--</span></div>
+            <div class="clay-row"><span class="clay-lbl">Price</span><span class="clay-val" id="price-only-value">--</span></div>
+            <div class="clay-row"><span class="clay-lbl">MC</span><span class="clay-val" id="market-cap-only-value">--</span></div>
+            <div class="clay-row"><span class="clay-lbl">Vol</span><span class="clay-val" id="token-volume">--</span></div>
+            <div class="clay-row"><span class="clay-lbl">24h</span><span class="clay-val clay-green" id="token-change">--</span></div>
+            <div class="clay-row"><span class="clay-lbl">Upd</span><span class="clay-val clay-dim" id="update-time">--</span></div>
+            <div id="countdown" class="clay-timer">Next: 5s</div>
+            <div id="connection-label" style="display:none;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Floating Bottom Dock -->
+<div class="clay-dock">
+    <div class="clay-dock-btn" id="dock-btn-x" onclick="window.open('https://x.com/snoot_bot', '_blank')">
+        <div class="clay-icon"><i class="fa-brands fa-x-twitter"></i></div>
+        <span>X</span>
+    </div>
+    <div class="clay-dock-btn" id="dock-btn-community" onclick="window.open('https://x.com/i/communities/...', '_blank')">
+        <div class="clay-icon"><i class="fas fa-users"></i></div>
+        <span>Community</span>
+    </div>
+    <div class="clay-dock-btn" id="dock-btn-posts" onclick="toggleWindow('twitter-panel')">
+        <div class="clay-icon"><i class="fas fa-newspaper"></i></div>
+        <span>Posts</span>
+    </div>
+    <div class="clay-dock-btn clay-dock-accent" id="dock-btn-buy" onclick="window.open('https://pump.fun', '_blank')">
+        <div class="clay-icon"><img src="assets/pump.webp" style="width: 20px; height: 20px;"></div>
+        <span>Buy</span>
+    </div>
+    <div class="clay-dock-btn" id="ca-display" title="Click to copy CA">
+        <div class="clay-icon"><i class="fas fa-copy"></i></div>
+        <span>CA</span>
+        <span id="ca-box-address" style="display:none;">2ADR43Dcecc7HQPBKPcKKHBN5BjfWvPpFo483bjzpump</span>
+    </div>
+    <div class="clay-dock-btn" id="start-about" onclick="toggleWindow('info-panel')">
+        <div class="clay-icon"><i class="fas fa-star"></i></div>
+        <span>About</span>
+    </div>
+    <div class="clay-dock-btn" id="start-alien-panel" onclick="toggleWindow('alien-panel')">
+        <div class="clay-icon"><i class="fas fa-sliders-h"></i></div>
+        <span>Alien</span>
+    </div>
+    <div class="clay-dock-btn" id="start-ufo-panel" onclick="toggleWindow('ufo-panel')">
+        <div class="clay-icon"><i class="fas fa-rocket"></i></div>
+        <span>UFO</span>
+    </div>
+</div>
+
+<!-- Alien Panel (Left) -->
+<div id="alien-panel" class="clay-card clay-card-left hidden" style="top: auto; bottom: 80px; width: 280px; max-height: 80vh; overflow-y: auto; z-index: 1000; display: flex; flex-direction: column;">
+    <div class="clay-card-title">
+        <i class="fas fa-sliders-h"></i> Alien Settings
+        <button onclick="toggleWindow('alien-panel')" style="float:right;background:none;border:none;color:white;cursor:pointer;font-size:16px;">✕</button>
+    </div>
+    <div class="clay-stat" style="text-align: left; padding-top: 10px;">
+        <details open style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Model Positioning</summary>
+            <label style="display:flex; justify-content:space-between;">Scale <input type="range" id="alien-scale" min="1" max="10" step="0.1" value="5.13"><span id="alien-scale-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Pos X <input type="range" id="alien-pos-x" min="-10" max="10" step="0.1" value="0"><span id="alien-pos-x-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Pos Y <input type="range" id="alien-pos-y" min="-10" max="10" step="0.1" value="-1.18"><span id="alien-pos-y-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Pos Z <input type="range" id="alien-pos-z" min="-10" max="10" step="0.1" value="0"><span id="alien-pos-z-val"></span></label>
+            <label style="display:flex; justify-content:space-between; margin-top:5px;">Auto Rotate <input type="checkbox" id="alien-auto-rotate"></label>
+        </details>
+        <details style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Model Rotation</summary>
+            <label style="display:flex; justify-content:space-between;">Rot X <input type="range" id="alien-rot-x" min="-3.14" max="3.14" step="0.01" value="0"><span id="alien-rot-x-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Rot Y <input type="range" id="alien-rot-y" min="-3.14" max="3.14" step="0.01" value="1.55"><span id="alien-rot-y-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Rot Z <input type="range" id="alien-rot-z" min="-3.14" max="3.14" step="0.01" value="0"><span id="alien-rot-z-val"></span></label>
+        </details>
+        <details style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Lighting</summary>
+            <label style="display:flex; justify-content:space-between;">Amb Color <input type="color" id="alien-ambient-color" value="#ffffff"></label>
+            <label style="display:flex; justify-content:space-between;">Amb Int <input type="range" id="alien-ambient-int" min="0" max="2" step="0.1" value="0.6"><span id="alien-ambient-int-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Color <input type="color" id="alien-dir-color" value="#ffffff"></label>
+            <label style="display:flex; justify-content:space-between;">Dir Int <input type="range" id="alien-dir-int" min="0" max="4" step="0.1" value="2.07"><span id="alien-dir-int-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Pos X <input type="range" id="alien-dir-x" min="-20" max="20" step="0.1" value="5"><span id="alien-dir-x-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Pos Y <input type="range" id="alien-dir-y" min="-20" max="20" step="0.1" value="10"><span id="alien-dir-y-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Pos Z <input type="range" id="alien-dir-z" min="-20" max="20" step="0.1" value="7.5"><span id="alien-dir-z-val"></span></label>
+        </details>
+        <button id="alien-copy-btn" class="clay-btn" style="width:100%; margin-top:5px; font-size:14px; padding:8px;">📋 Copy Config</button>
+    </div>
+</div>
+
+<!-- UFO/Genital Panel (Right) -->
+<div id="ufo-panel" class="clay-card clay-card-right hidden" style="top: auto; bottom: 80px; width: 280px; max-height: 80vh; overflow-y: auto; z-index: 1000; display: flex; flex-direction: column;">
+    <div class="clay-card-title">
+        <i class="fas fa-rocket"></i> UFO Settings
+        <button onclick="toggleWindow('ufo-panel')" style="float:right;background:none;border:none;color:white;cursor:pointer;font-size:16px;">✕</button>
+    </div>
+    <div class="clay-stat" style="text-align: left; padding-top: 10px;">
+        <details open style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Shape & Scale</summary>
+            <label style="display:flex; justify-content:space-between;">Scale <input type="range" id="ufo-scale" min="0.1" max="10" step="0.1" value="5.13"><span id="ufo-scale-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Radius <input type="range" id="ufo-radius" min="0.1" max="2.0" step="0.01" value="1.55"><span id="ufo-radius-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Base Rad <input type="range" id="ufo-base-rad" min="0.1" max="1.0" step="0.01" value="0.29"><span id="ufo-base-rad-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Tip Rad <input type="range" id="ufo-tip-rad" min="0.01" max="0.5" step="0.01" value="0.07"><span id="ufo-tip-rad-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Length <input type="range" id="ufo-length" min="0.1" max="5.0" step="0.01" value="0.5"><span id="ufo-length-val"></span></label>
+            <label style="display:flex; justify-content:space-between; margin-top:5px;">Skin Color <input type="color" id="ufo-skin-color" value="#cfa594"></label>
+            <label style="display:flex; justify-content:space-between; margin-top:5px;">Tip Color <input type="color" id="ufo-color" value="#403026"></label>
+        </details>
+        <details style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Position</summary>
+            <label style="display:flex; justify-content:space-between;">Pos X <input type="range" id="ufo-pos-x" min="-5" max="5" step="0.01" value="0"><span id="ufo-pos-x-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Pos Y <input type="range" id="ufo-pos-y" min="-5" max="5" step="0.01" value="0"><span id="ufo-pos-y-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Pos Z <input type="range" id="ufo-pos-z" min="-5" max="5" step="0.01" value="0"><span id="ufo-pos-z-val"></span></label>
+        </details>
+        <details style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Rotation</summary>
+            <label style="display:flex; justify-content:space-between;">Rot X <input type="range" id="ufo-rot-x" min="-3.14" max="3.14" step="0.01" value="1.59"><span id="ufo-rot-x-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Rot Y <input type="range" id="ufo-rot-y" min="-3.14" max="3.14" step="0.01" value="0"><span id="ufo-rot-y-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Rot Z <input type="range" id="ufo-rot-z" min="-3.14" max="3.14" step="0.01" value="0"><span id="ufo-rot-z-val"></span></label>
+        </details>
+        <details style="margin-bottom: 10px;">
+            <summary style="cursor: pointer; font-weight: bold; margin-bottom: 5px;">Lighting</summary>
+            <label style="display:flex; justify-content:space-between;">Amb Color <input type="color" id="ufo-ambient-color" value="#ffffff"></label>
+            <label style="display:flex; justify-content:space-between;">Amb Int <input type="range" id="ufo-ambient-int" min="0" max="2" step="0.1" value="0.8"><span id="ufo-ambient-int-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Color <input type="color" id="ufo-dir-color" value="#ffffff"></label>
+            <label style="display:flex; justify-content:space-between;">Dir Int <input type="range" id="ufo-dir-int" min="0" max="4" step="0.1" value="1.2"><span id="ufo-dir-int-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Pos X <input type="range" id="ufo-dir-x" min="-20" max="20" step="0.1" value="-5"><span id="ufo-dir-x-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Pos Y <input type="range" id="ufo-dir-y" min="-20" max="20" step="0.1" value="5"><span id="ufo-dir-y-val"></span></label>
+            <label style="display:flex; justify-content:space-between;">Dir Pos Z <input type="range" id="ufo-dir-z" min="-20" max="20" step="0.1" value="5"><span id="ufo-dir-z-val"></span></label>
+        </details>
+        <button id="ufo-copy-btn" class="clay-btn" style="width:100%; margin-top:5px; font-size:14px; padding:8px;">📋 Copy Config</button>
+    </div>
+</div>
+
+<!-- Modal: About -->
+<div id="info-panel" class="clay-overlay hidden">
+    <div class="clay-modal">
+        <button class="clay-modal-x" onclick="toggleWindow('info-panel')">✕</button>
+        <div class="clay-modal-emoji">🐒</div>
+        <h2>Welcome!</h2>
+        <p>Size adjusts based on <strong>Market Cap</strong></p>
+        <div class="clay-modal-grid">
+            <div class="clay-modal-tile">
+                <span class="clay-modal-tile-icon">🚀</span>
+                <span>Higher MC = Bigger</span>
+            </div>
+            <div class="clay-modal-tile">
+                <span class="clay-modal-tile-icon">⚡</span>
+                <span>Lower MC = Smaller</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Twitter -->
+<div id="twitter-panel" class="clay-overlay hidden">
+    <div class="clay-modal">
+        <button class="clay-modal-x" onclick="toggleWindow('twitter-panel')">✕</button>
+        <h2>📰 Latest Posts</h2>
+        <div class="xp-content" style="max-height: 400px; overflow-y: auto;">
+            <a class="twitter-timeline" data-theme="light" data-tweet-limit="3" href="https://x.com/snoot_bot">Posts by @snoot_bot</a>
+        </div>
+    </div>
+</div>
